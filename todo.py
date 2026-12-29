@@ -6,8 +6,12 @@ def add_task():
     print("Task added!")
 
 def view_tasks():
-    for task in tasks:
-        print("-", task)
+    if not tasks:
+        print("No tasks available.")
+    else:
+        print("Your Tasks:")
+        for i, task in enumerate(tasks, 1):
+            print(i, task)
 
 while True:
     print("\n1. Add Task")
@@ -22,3 +26,12 @@ while True:
         view_tasks()
     else:
         break
+def delete_task():
+    view_tasks()
+    if tasks:
+        number = int(input("Enter task number to delete: "))
+        if 1 <= number <= len(tasks):
+            tasks.pop(number - 1)
+            print("Task deleted successfully!")
+        else:
+            print("Invalid task number.")
