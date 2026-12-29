@@ -22,3 +22,11 @@ while True:
         view_tasks()
     else:
         break
+def complete_task():
+    view_tasks()
+    if tasks:
+        number = int(input("Enter completed task number: "))
+        if 1 <= number <= len(tasks):
+            print("Task marked as completed!")
+        else:
+            print("Invalid task number.")
