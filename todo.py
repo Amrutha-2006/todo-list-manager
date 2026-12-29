@@ -6,9 +6,12 @@ def add_task():
     print("Task added!")
 
 def view_tasks():
-    for task in tasks:
-        print("-", task)
-
+    if not tasks:
+        print("No tasks available.")
+    else:
+        print("Your Tasks:")
+        for i, task in enumerate(tasks, 1):
+            print(i, task)
 while True:
     print("\n1. Add Task")
     print("2. View Tasks")
